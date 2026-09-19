@@ -1,37 +1,33 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 
-import { orderService } from "../services/order.service.js";
+import { orderService } from "../../services/order.service.js";
 
 const inputSchema = z.object({
   orderId: z
     .string()
     .min(1)
-    .describe(
-      "The order ID for which the status should be retrieved",
-    ),
+    .describe("Unique identifier of the order"),
 });
 
-export function registerGetOrderStatusTool(server: McpServer): void {
+export function registerGetOrderTool(server: McpServer): void {
   server.registerTool(
-    "get_order_status",
+    "get_order",
     {
-      title: "Get Order Status",
+      title: "Get Order",
       description: `
-Returns only the current status of an order.
+Returns the complete information for a customer order.
 
-Use this tool when the user wants to know whether an
-order is pending, processing, shipped, delivered or cancelled.
-
-Prefer this tool over get_order if only the status is needed.
+Use this tool when you need detailed information about
+a specific order and you already know its order ID.
       `.trim(),
       inputSchema,
     },
     async ({ orderId }) => {
       try {
-        const status = await orderService.getOrderStatus(orderId);
+        const order = await orderService.getOrder(orderId);
 
-        if (!status) {
+        if (!order) {
           return {
             content: [
               {
@@ -47,21 +43,18 @@ Prefer this tool over get_order if only the status is needed.
           content: [
             {
               type: "text",
-              text: JSON.stringify({
-                orderId,
-                status,
-              }),
+              text: JSON.stringify(order, null, 2),
             },
           ],
         };
       } catch (error) {
-        console.error("get_order_status failed", error);
+        console.error("get_order failed", error);
 
         return {
           content: [
             {
               type: "text",
-              text: "Unable to retrieve order status.",
+              text: "Unable to retrieve the order.",
             },
           ],
           isError: true,

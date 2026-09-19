@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 
-import { orderService } from "../services/order.service.js";
+import { orderService } from "../../services/order.service.js";
 
 const inputSchema = z.object({
   customerId: z

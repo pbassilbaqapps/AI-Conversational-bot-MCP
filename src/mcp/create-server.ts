@@ -1,8 +1,9 @@
 import { McpServer } from "@modelcontextprotocol/server";
 
-import { registerCreateOrderTool } from "../tools/create-order.tool";
-import { registerGetOrderStatusTool } from "../tools/get-order-status.tool";
-import { registerGetOrderTool } from "../tools/get-order.tool";
+import { registerCreateOrderTool } from "../tools/order/create-order.tool";
+import { registerGetOrderStatusTool } from "../tools/order/get-order-status.tool";
+import { registerGetOrderTool } from "../tools/order/get-order.tool";
+import { registerGetUserTool } from "../tools/user/get-user.tool";
 
 export function createOrdersMcpServer(): McpServer {
   const server = new McpServer({
@@ -13,6 +14,7 @@ export function createOrdersMcpServer(): McpServer {
   registerGetOrderTool(server);
   registerGetOrderStatusTool(server);
   registerCreateOrderTool(server);
+  registerGetUserTool(server);
 
   return server;
 }
