@@ -8,7 +8,7 @@ Read and follow [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) before changing any
 
 ## Project
 
-Node + TypeScript MCP server for a store chatbot (orders and users), built on the Model Context Protocol SDK and Express. It is consumed by the [backend](https://github.com/pbassilbaqapps/AI-Conversational-bot-backend). The README, code comments and commit messages are in Spanish; follow that.
+Node + TypeScript MCP server for a store chatbot (orders and users), built on the Model Context Protocol SDK and Express. It is consumed by the [backend](https://github.com/pbassilbaqapps/AI-Conversational-bot-backend). Code comments are in Spanish; follow that. The README is in English. Commit messages can be written in either English or Spanish.
 
 ## Commands
 
